@@ -111,7 +111,7 @@ public class GradualSpeedIncreaser : MonoBehaviour
     private float MoveSpeedNormalized03()
     {
         float speed = (AllReferenceScript.Instance.player.GetPlayerMoveSpeed() - playerSpeedData.data[0]) / (playerSpeedData.data[playerSpeedData.data.Count - 1] - playerSpeedData.data[0]);// min max formula for normalizing value between 0 and 1.
-        Debug.Log(speed + 1);
+        //Debug.Log(speed + 1);
         return speed + 1;
     }
 
