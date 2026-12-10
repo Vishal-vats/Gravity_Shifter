@@ -35,7 +35,7 @@ public class ShiftGravity : MonoBehaviour
     private void Start()
     {
         AllReferenceScript.Instance.input.onChangeGravity += PlayerInput_ChangeGravity;
-        startingRotation = transform.rotation;
+        startingRotation = transform.localRotation;
         gravityDirection = -1f;
     }
 
@@ -79,8 +79,9 @@ public class ShiftGravity : MonoBehaviour
 
         if (rb.linearVelocity.y > 32f || rb.linearVelocity.y < -32f)
             return;
+
         rb.AddForce(GRAVITY * gravityMultiplier * gravityDir, ForceMode.Acceleration);
-        Debug.Log(rb.linearVelocity.y);
+        //Debug.Log(rb.linearVelocity.y);
     }
 
     private void PlayerRotationOngravityChange(Quaternion startingRotation, Quaternion targetRotation, float durationRemaining)
@@ -91,14 +92,14 @@ public class ShiftGravity : MonoBehaviour
 
         Quaternion rotation = Quaternion.Slerp(startingRotation, targetRotation, t);
 
-        transform.rotation = rotation;
+        transform.localRotation = rotation;
 
         if (rotateTimer >= durationRemaining)
         {
             isRotating = false;
             rotateTimer = 0f;
-            transform.rotation = targetRotation;
-            Debug.Log(targetRotation);
+            transform.localRotation = targetRotation;
+            //Debug.Log(targetRotation);
         }
     }
 
@@ -123,7 +124,7 @@ public class ShiftGravity : MonoBehaviour
         isGravityShifted = !isGravityShifted;
         //verticalVelocity = 0f;
         gravityDirection = isGravityShifted ? 1f : -1f;
-        startingRotation = transform.rotation;
+        startingRotation = transform.localRotation;
 
         if (gravityDirection > 0)
         {

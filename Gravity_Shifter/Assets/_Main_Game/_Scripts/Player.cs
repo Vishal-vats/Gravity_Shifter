@@ -45,6 +45,9 @@ public class Player : MonoBehaviour
     private bool isDashing = false;
 
 
+    //Damage to Player
+    private bool isDamaging = false;
+
 
     private void Awake()
     {
@@ -99,7 +102,7 @@ public class Player : MonoBehaviour
         Vector3 moveDir = transform.right.normalized;
         canMove = CheckCanMove(moveDir, playerRadius);
 
-        if (IsPlayerDashing() || !canMove)
+        if (IsPlayerDashing() || !canMove || GetIsDamaging())
         {
             return;
         }
@@ -131,6 +134,9 @@ public class Player : MonoBehaviour
 
     private void StartDash()
     {
+        if (GetIsDamaging())
+            return;
+
         if (canMove && canDash && !IsGrounded())
         {
             canDash = false;
@@ -240,6 +246,16 @@ public class Player : MonoBehaviour
     public bool GetIsFalling()
     {
         return isFalling;
+    }
+
+    public bool GetIsDamaging()
+    {
+        return isDamaging;
+    }
+
+    public void SetIsDamaging(bool isDamage)
+    {
+        isDamaging = isDamage;
     }
 
     private void OnDrawGizmos()

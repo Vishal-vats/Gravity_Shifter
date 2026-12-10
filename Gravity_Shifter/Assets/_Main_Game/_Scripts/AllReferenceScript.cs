@@ -6,6 +6,7 @@ public class AllReferenceScript : MonoBehaviour
 
     public Player player;
     public PlayerAnimation playerAnimation;
+    public PlayerDamage playerDamage;
     public GradualSpeedIncreaser gradualSpeedIncreaser;
     public ShiftGravity shiftGravity;
     public PlayerInput input;

@@ -3,9 +3,9 @@ using UnityEngine;
 
 public class PlayerInput : MonoBehaviour
 {
-    public EventHandler onJump;
-    public EventHandler onDash;
-    public EventHandler onChangeGravity;
+    public event EventHandler onJump;
+    public event EventHandler onDash;
+    public event EventHandler onChangeGravity;
 
     private PlayerInputActions playerInputActions;
 
