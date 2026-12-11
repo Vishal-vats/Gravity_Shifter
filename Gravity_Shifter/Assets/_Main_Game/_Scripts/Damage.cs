@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class SpikeDamage : MonoBehaviour
+public class Damage : MonoBehaviour
 {
     [SerializeField] private float damage = 5f;
 
