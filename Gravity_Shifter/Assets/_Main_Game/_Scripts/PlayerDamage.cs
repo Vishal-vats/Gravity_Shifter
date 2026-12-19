@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public class PlayerDamage : MonoBehaviour
+public class PlayerDamage : MonoBehaviour, IDamagable
 {
     [SerializeField] private Rigidbody rb;
     [SerializeField] private float appliedForce = 15f;
@@ -27,7 +27,7 @@ public class PlayerDamage : MonoBehaviour
     }
 
 
-    public void DamageToPlayer(float damageValue)
+    public void TakeDamage(float damage)
     {
         //damage logic Here.
         AllReferenceScript.Instance.player.SetIsDamaging(true);

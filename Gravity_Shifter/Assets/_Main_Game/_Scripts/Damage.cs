@@ -6,9 +6,18 @@ public class Damage : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
+        //if (other.CompareTag("Player"))
+        //{
+        //    AllReferenceScript.Instance.playerDamage.DamageToPlayer(damage);
+        //}
+
+        IDamagable damagable = other.transform.GetComponent<IDamagable>();
+        if (damagable == null)
         {
-            AllReferenceScript.Instance.playerDamage.DamageToPlayer(damage);
+            Debug.Log("IDamagable is Missing from Damage Script");
+            return;
         }
+        damagable.TakeDamage(damage);
+
     }
 }

@@ -102,12 +102,19 @@ public class Player : MonoBehaviour
         Vector3 moveDir = transform.right.normalized;
         canMove = CheckCanMove(moveDir, playerRadius);
 
-        if (IsPlayerDashing() || !canMove || GetIsDamaging())
+        if (IsPlayerDashing() || GetIsDamaging())
         {
             return;
         }
 
         Vector3 velocity = rb.linearVelocity;
+
+        if (!canMove)
+        {
+            velocity.x = 0f;
+            rb.linearVelocity = velocity;
+            return;
+        }
 
         float horizontalVelocity = moveSpeed;
 
